@@ -13,7 +13,7 @@ body{background:#0f0f0f;color:#fff;font-family:Inter,sans-serif;min-height:100vh
 .header h1{color:var(--gold);font-size:16px;font-weight:800;letter-spacing:1px}
 .header p{color:#555;font-size:11px;margin-top:2px}
 .tabs{background:#111;border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap}
-.tabs button{background:none;border:none;color:#666;padding:12px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent}
+.tabs button{background:none;border:none;color:#666;padding:12px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tabs button.active{color:var(--gold);font-weight:700;border-bottom:2px solid var(--gold)}
 .content{padding:16px 14px;max-width:900px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
@@ -238,6 +238,9 @@ function showTab(i){
   document.querySelectorAll('.screen').forEach((s,j)=>s.classList.toggle('active',i===j));
   document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('active',i===j));
 }
+document.querySelectorAll('.tabs button').forEach((btn,i)=>{
+  btn.addEventListener('touchend',function(e){e.preventDefault();showTab(i);});
+});
 function updateFunil(){
   const lig=+document.getElementById('lr').value;
   document.getElementById('lv').textContent=lig;
